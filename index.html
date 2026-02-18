@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Pro VCF Converter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div>
+            <h1>VCF Wizard <span>Pro</span></h1>
+            <p class="subtitle">Bulk Contact Generator form Excel</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Panel: Upload -->
+            <div class="left-panel">
+                <div class="upload-area" id="drop-zone">
+                    <span class="upload-icon">📂</span>
+                    <h3 style="font-size: 0.9rem;">Drop Excel File</h3>
+                    <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.2rem;">or click to browse</p>
+                    <div id="file-name" class="file-info"
+                        style="font-size: 0.7rem; color: var(--primary); margin-top: 0.5rem; font-weight: 600;"></div>
+                    <input type="file" id="file-input" accept=".xlsx, .xls">
+                </div>
+
+                <!-- Mode Selection Moved here for flow? No, keep in options -->
+            </div>
+
+            <!-- Right Panel: Config -->
+            <div class="options-section" id="options-section" style="display: flex;">
+                <!-- Forced flex for layout, handled via ID display normally -->
+
+                <div class="section-title">Parsing Mode</div>
+                <div class="toggle-group">
+                    <div class="toggle-option active" onclick="setMode('column')" id="mode-col">Column-wise</div>
+                    <div class="toggle-option" onclick="setMode('row')" id="mode-row">Row-wise</div>
+                </div>
+
+                <div class="section-title" style="display: flex; justify-content: space-between;">
+                    <span>Mapping</span>
+                    <span></span>
+                </div>
+
+                <!-- Scrollable Area for Rows -->
+                <div class="mapping-scroll-area">
+                    <div class="mapping-grid" id="mapping-container">
+                        <!-- Dynamic Rows -->
+                    </div>
+                    <button class="btn-add" onclick="addSingleRow()">+ Add Column</button>
+                </div>
+
+                <button class="btn-primary" onclick="generateVCF()">Download VCF</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made by Kasun Herath | <a href="https://github.com/KasunHerath-dev" target="_blank">GitHub</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

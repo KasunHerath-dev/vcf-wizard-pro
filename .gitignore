@@ -1,0 +1,12 @@
+# Editor & OS files
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Temp / generated
+*.tmp 
+*.log
+
+# Raw uploaded images (not part of the app)
+Image_*.png
